@@ -1,0 +1,98 @@
+/* What stands left of the map: search on top, then today's route or the list. A job you open takes its
+   place, or a column of its own next to the list. */
+
+.side {
+  position: fixed; z-index: 20; left: var(--margin); top: var(--margin); bottom: var(--margin); width: var(--panel-w);
+  display: flex; flex-direction: column; gap: var(--margin); pointer-events: none;
+}
+.side > * { pointer-events: auto; }
+.side.is-wide { width: min(780px, calc(100vw - 2 * var(--margin))); }
+.side.is-second { left: calc(var(--margin) * 2 + var(--panel-w)); z-index: 19; }
+.panel { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; border-radius: 16px; background: var(--panel); box-shadow: var(--lift); overflow: hidden; }
+/* No scrollbar, so the streets reach the edge. A shade at the bottom says that there is more. */
+.panel-body {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  background: linear-gradient(transparent, var(--panel)) bottom / 100% 40px no-repeat local, linear-gradient(transparent, var(--more)) bottom / 100% 14px no-repeat scroll;
+}
+.panel-say { display: grid; gap: 10px; padding: 20px 18px; }
+.panel-say .acts { margin: 6px 0; }
+.panel-note { margin-top: 10px; padding: 12px 18px 14px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14.5px; line-height: 1.4; }
+
+/* --- you sent one ---------------------------------------------------------------------------------- */
+
+.sent { flex: none; padding: 20px 20px 18px; border-radius: 16px; background: var(--deep); color: var(--on-deep); box-shadow: var(--lift); animation: sent .4s var(--ease); }
+@keyframes sent { from { opacity: 0; transform: translateY(-16px); } }
+.sent h1 { display: flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 700; line-height: 1.12; outline: 0; overflow-wrap: anywhere; }
+.sent p { margin-top: 7px; color: var(--on-deep-2); font-size: 15.5px; line-height: 1.35; }
+.sent .acts { flex-wrap: nowrap; margin-top: 16px; }
+.sent .btn { border-color: var(--on-deep); background: var(--on-deep); color: var(--deep); }
+.sent .btn:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sent .btn:hover { background: #e4eafd; }
+.sent .btn.line { border-color: color-mix(in srgb, var(--on-deep) 40%, transparent); background: transparent; color: var(--on-deep); }
+.sent .btn.line:hover { background: var(--deep-under); }
+.sent :focus-visible { outline-color: var(--on-deep); }
+
+/* --- search --------------------------------------------------------------------------------------- */
+
+.search { flex: none; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 8px 0 16px; border-bottom: 1px solid var(--line); }
+.search-mark { color: var(--route); }
+.search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; font-size: 16px; text-overflow: ellipsis; appearance: none; }
+.search input::-webkit-search-cancel-button { display: none; }
+.search input.is-filtered::placeholder { color: var(--ink); font-weight: 650; }
+.search button { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--ink-2); }
+.search button:hover { background: var(--hover); color: var(--ink); }
+.search:has(input:focus-visible) { box-shadow: inset 0 0 0 2px var(--route); border-radius: 16px 16px 0 0; }
+
+/* --- today's route ---------------------------------------------------------------------------------- */
+
+.trip { flex: none; padding: 16px 18px 14px; }
+.trip-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.trip h1 { color: var(--route); font-size: 46px; font-weight: 700; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+.trip h1.is-free { color: var(--ink); font-size: 30px; letter-spacing: -.01em; }
+.trip p { margin-top: 4px; color: var(--ink-2); font-size: 15.5px; }
+.trip > .btn { margin-top: 14px; }
+.today, .today-more, .today-more > div, .finder { display: contents; }
+.grip { display: none; }
+.btn.start { height: 52px; padding: 0 24px 0 19px; border-radius: 26px; font-size: 18px; }
+.plans { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 18px 14px; }
+.plans button { padding: 8px 12px 9px; border: 1.5px solid var(--line); border-radius: 10px; color: var(--ink-2); font-size: 13.5px; line-height: 1.35; }
+.plans button:hover { border-color: var(--edge); background: var(--hover); }
+.plans b { display: block; color: var(--ink); font-size: 15px; }
+.plans button[aria-pressed='true'] { border-color: var(--route); background: var(--tint); box-shadow: inset 0 0 0 .5px var(--route); }
+
+.stops { padding: 8px 0 10px; border-top: 1px solid var(--line); }
+.stops li { position: relative; }
+/* The route itself, from the first number to the last. */
+.stops li::before { content: ''; position: absolute; z-index: 1; left: 27px; top: 0; bottom: 0; width: 6px; background: var(--route); pointer-events: none; }
+.stops li:first-child::before { top: 20px; }
+.stops li:last-child::before { bottom: auto; height: 20px; }
+.stops li:only-child::before { display: none; }
+.stops button { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: start; gap: 0 12px; width: 100%; padding: 8px 18px; }
+.stops button:hover { background: var(--hover); }
+.stops button:focus-visible { outline-offset: -3px; }
+.stop-n { position: relative; z-index: 2; width: 24px; height: 24px; border-radius: 50%; background: var(--route); color: var(--on-route); font-size: 13.5px; font-weight: 700; line-height: 24px; text-align: center; }
+.stops b { font-size: 16px; line-height: 1.25; }
+.stops small { display: block; margin-top: 1px; color: var(--ink-2); font-size: 14px; line-height: 1.35; overflow-wrap: break-word; }
+.stop-t { padding-top: 2px; color: var(--ink-2); font-size: 14px; }
+
+.later { padding: 14px 18px 10px; border-top: 1px solid var(--line); }
+.later .head { margin-bottom: 8px; font-size: 15px; }
+.later li { display: grid; grid-template-columns: 48px minmax(0, 1fr); color: var(--ink-2); font-size: 14.5px; line-height: 1.35; }
+.later span, .later button { padding: 4px 0; }
+.later button { color: var(--ink); font-weight: 600; }
+.later button:hover { color: var(--route); }
+
+.learn { margin-top: 6px; padding: 14px 0 12px; border-top: 1px solid var(--line); }
+.learn .head { font-size: 15px; }
+.learn > .head, .learn > p { padding-inline: 18px; }
+.learn > p { margin: 2px 0 4px; color: var(--ink-2); font-size: 14px; line-height: 1.4; }
+.learn li button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 6px 18px; line-height: 1.3; }
+.learn li button:hover { background: var(--hover); }
+.learn li button:focus-visible { outline-offset: -3px; }
+.learn b { font-size: 15.5px; overflow-wrap: anywhere; }
+.learn span { padding-top: 1px; color: var(--ink-2); font-size: 14px; }
+.learn small { grid-column: 1 / -1; color: var(--ink-2); font-size: 13.5px; }
+.learn > .text-btn { margin: 4px 18px 0; font-size: 14px; }
+
+.foot { flex: none; padding: 11px 18px 12px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 13.5px; line-height: 1.4; }
+.foot:empty { display: none; }

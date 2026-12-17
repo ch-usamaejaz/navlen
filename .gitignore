@@ -1,0 +1,46 @@
+# Secrets: .env plus any copy or backup of it (.env.bak*, .env.*.keep, ...)
+.env
+.env.*
+!.env.example
+sb-backup-env/
+
+# Yours: the resume, with your contact details, and any per-role or PDF copy of it
+resume*.json
+!resume.example.json
+*.pdf
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Node
+node_modules
+dist
+dist-ssr
+*.local
+
+# Bot data (local-only)
+data/
+output/
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Claude Code local state (per-developer)
+.claude-local/
+claude-local.ps1
+# Browser-automation snapshots and screenshots (contain job data)
+.playwright-mcp/

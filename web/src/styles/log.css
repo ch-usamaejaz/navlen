@@ -1,0 +1,55 @@
+/* What Navlen did: the road behind you, with a logo at every stop. Beside it the figures. */
+
+.log-top { flex: none; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border-bottom: 1px solid var(--line); }
+.log-top > button:first-child { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; }
+.log-top > button:first-child:hover { background: var(--hover); }
+.log-top h1 { flex: 1; font-size: 22px; }
+
+.log-cols { display: grid; grid-template-columns: minmax(0, 1fr) 316px; align-items: start; gap: 0 26px; padding: 18px 18px 36px; scrollbar-width: auto; }
+.log-about { color: var(--ink-2); line-height: 1.45; }
+.log-about b { color: var(--ink); }
+.log-road section { margin-top: 24px; }
+.log-road h2 { margin-bottom: 8px; }
+.log-road li { position: relative; display: grid; grid-template-columns: 40px 26px minmax(0, 1fr); gap: 0 12px; padding-bottom: 15px; line-height: 1.35; }
+.log-road li:last-child { padding-bottom: 0; }
+/* The road goes on from one stop to the next. */
+.log-road li:not(:last-child)::before { content: ''; position: absolute; left: 62px; top: 12px; bottom: -12px; width: 6px; background: var(--past); }
+.log-road time { padding-top: 3px; color: var(--ink-2); font-size: 14px; }
+.log-road .logo, .log-run { position: relative; outline: 3px solid var(--panel); }
+.log-run { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--past); color: var(--deep); }
+.log-road li > div { padding-top: 2px; }
+.log-road li b, .log-road li button { max-width: 100%; font-size: 15.5px; font-weight: 650; }
+.log-road li button:hover { color: var(--route); }
+.log-road li p { color: var(--ink-2); font-size: 14.5px; overflow-wrap: break-word; }
+
+.log-facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+.log-facts section > p { margin-top: 3px; color: var(--ink-2); font-size: 14px; line-height: 1.4; }
+.log-facts section > p b { color: var(--ink); }
+.log-facts ul { margin-top: 8px; }
+
+/* Today's free calls: a meter for each kind, because each has a limit of its own. */
+.quota li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 5px 14px; padding: 7px 0 8px; font-size: 14px; line-height: 1.3; }
+.quota b { font-weight: 600; }
+.quota span { color: var(--ink-2); white-space: nowrap; }
+.meter { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: inherit; background: var(--ink-3); }
+.costs li { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+
+.answers { width: 100%; margin-top: 4px; border-collapse: collapse; font-size: 14px; }
+.answers :is(th, td) { padding: 5px 0; text-align: right; }
+.answers :is(th, td) + :is(th, td) { padding-left: 9px; }
+.answers th { color: var(--ink-2); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.answers td { border-top: 1px solid var(--line); }
+.answers :is(th, td):first-child { text-align: left; }
+
+.source { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2px 14px; padding: 8px 0 9px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.3; }
+.source b { font-weight: 600; overflow-wrap: anywhere; }
+.source span { color: var(--ink-2); text-align: right; white-space: nowrap; }
+.source span b { color: var(--ink); font-weight: 650; }
+.spark { color: var(--ink-3); overflow: visible; cursor: crosshair; }
+
+/* A run in progress, above the tools of the map. */
+.run-log { position: fixed; z-index: 30; right: 70px; bottom: 14px; display: flex; flex-direction: column; width: min(620px, calc(100vw - 84px)); max-height: min(420px, calc(100dvh - 28px)); border-radius: 16px; background: var(--panel); box-shadow: var(--lift); overflow: hidden; }
+.run-log header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 18px; border-bottom: 1px solid var(--line); }
+.run-log h2 { font-size: 17px; font-weight: 700; }
+.run-log pre { flex: 1; min-height: 0; padding: 14px 18px 18px; overflow: auto; color: var(--ink-2); font: 12.5px/1.6 var(--code); white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -1,0 +1,119 @@
+/* Settings: a wide panel over the map. The index on the left, one plain page of fields on the right. */
+
+.settings-dialog { width: min(1160px, calc(100vw - 24px)); height: calc(100dvh - 24px); border-radius: 16px; box-shadow: var(--lift); }
+.settings { height: 100%; display: grid; grid-template-columns: 232px minmax(0, 1fr); }
+.settings-index { display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 24px 12px; border-right: 1px solid var(--line); overflow-y: auto; }
+.settings-index h2 { padding: 0 12px 16px; }
+.settings-index button { padding: 8px 12px; border-radius: 8px; color: var(--ink-2); font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+.settings-index button:hover { background: var(--hover); color: var(--ink); }
+.settings-index button[aria-current] { background: var(--tint); color: var(--ink); }
+.settings-close { position: absolute; z-index: 1; top: 16px; right: 16px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--panel); color: var(--ink-2); }
+.settings-close:hover { background: var(--hover); color: var(--ink); }
+
+.settings-body { min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 24px 32px 64px; }
+.settings-body > * { max-width: 860px; }
+.settings-body > .title { padding-right: 48px; }
+.set-intro { max-width: 68ch; margin-top: 8px; color: var(--ink-2); line-height: 1.45; }
+.set-help { max-width: 74ch; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+.set-help strong { color: var(--ink); }
+.settings-body .error { margin-top: 8px; }
+
+.set-group { margin-top: 32px; }
+.set-group legend { padding: 0 0 8px; font-size: 17px; font-weight: 700; }
+.set-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 350px); align-items: start; gap: 6px 32px; padding: 12px 0 13px; border-top: 1px solid var(--line); }
+.set-what { padding-top: 8px; }
+:is(.set-row-bool, .set-row-wide) > .set-what { padding-top: 0; }
+.set-row label { font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+.set-row label .quiet { margin-left: 6px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.set-row .set-help { margin-top: 2px; }
+.set-row > .error { grid-column: 1 / -1; }
+.set-row-wide { grid-template-columns: minmax(0, 1fr); }
+.set-changed { margin-left: 8px; color: var(--ink-2); font-size: 14px; font-weight: 500; }
+.set-control { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.set-control > :is(input:not([type='checkbox']), textarea) { flex: 1; min-width: 0; }
+.set-control input[type='number'] { flex: 0 0 110px; }
+.set-control input[type='time'] { flex: 0 0 130px; }
+.set-control textarea { field-sizing: content; min-height: 40px; }
+.set-saved { color: var(--ink-2); }
+
+.set-status { display: grid; gap: 4px; max-width: 80ch; margin-top: 18px; padding: 14px 18px; border-radius: 12px; background: var(--hover); line-height: 1.45; }
+.set-sources { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 12px 0 16px; }
+.set-sources ~ .set-help + .set-help { margin-top: 8px; }
+.set-source, .set-inline { display: inline-flex; align-items: center; gap: 8px; }
+.set-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.set-actions + .set-help { margin-top: 10px; }
+.set-log, .prompt-preview pre { overflow: auto; font: 12.5px/1.6 var(--code); white-space: pre-wrap; overflow-wrap: anywhere; }
+.set-log { max-height: 280px; padding: 14px 16px; border-radius: 12px; background: var(--hover); color: var(--ink-2); }
+
+.set-add { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 10px; }
+.set-add > :is(input, select) { flex: 1 1 160px; width: auto; }
+.set-add > input[required] { flex: 2 1 210px; }
+.set-add .btn { height: 40px; }
+.set-subhead { margin-top: 30px; font-size: 17px; font-weight: 700; }
+.set-subhead + :is(.set-help, .field) { margin-top: 4px; }
+.set-subhead .quiet { margin-left: 6px; font-size: 14.5px; font-weight: 500; }
+.set-table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 14.5px; line-height: 1.4; }
+.set-table th { padding: 6px 12px 6px 0; color: var(--ink-2); font-size: 13.5px; font-weight: 500; text-align: left; }
+.set-table td { padding: 8px 12px 9px 0; border-top: 1px solid var(--line); vertical-align: middle; }
+.set-table td:first-child { min-width: 110px; font-weight: 600; overflow-wrap: anywhere; }
+.set-table input[type='checkbox'] { display: block; }
+.set-table :is(th, td):last-child { width: 1%; padding-right: 0; text-align: right; white-space: nowrap; }
+.set-table td[colspan] { width: auto; font-weight: 500; text-align: left; white-space: normal; }
+.set-table .set-off td:not(:nth-last-child(-n + 2)) { color: var(--ink-2); text-decoration: line-through; text-decoration-thickness: 1px; }
+.set-table td .text-btn + .text-btn { margin-left: 14px; }
+.set-table .icon-only { border-color: transparent; color: var(--ink-2); }
+.set-table .icon-only:hover { background: var(--hover); color: var(--ink); }
+.set-lists { margin-top: 10px; font-size: 14.5px; line-height: 1.4; }
+.set-lists li { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 2px 16px; padding: 8px 0 9px; border-top: 1px solid var(--line); }
+.set-lists b { font-weight: 600; }
+.set-lists a { justify-self: start; }
+.set-lists .set-bad { grid-column: 2 / -1; overflow-wrap: anywhere; }
+.btn.icon-only.set-armed { width: auto; padding: 0 12px; }
+.set-bad { color: var(--alert); }
+.set-right { text-align: right; }
+
+.set-kinds { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
+.set-kinds .btn { max-width: 100%; height: auto; min-height: 34px; padding-block: 6px; white-space: normal; }
+.set-note { min-width: 100px; overflow-wrap: anywhere; }
+.set-count { font-weight: 500; }
+.set-test { margin-top: 12px; padding: 12px 18px; border-radius: 12px; background: var(--hover); }
+.set-test li { margin-top: 5px; }
+.set-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.set-chip { display: inline-flex; align-items: center; gap: 2px; padding: 3px 4px 3px 12px; border-radius: 15px; background: var(--hover); font-size: 14.5px; font-weight: 600; }
+.set-remove { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--ink-2); }
+.set-remove:hover { background: var(--line); color: var(--ink); }
+
+.prompt-edit { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 26px; margin-top: 14px; }
+.prompt-edit textarea { min-height: 420px; padding: 12px 14px; font: 13px/1.65 var(--code); }
+.prompt-ph { min-width: 0; overflow-wrap: anywhere; }
+.prompt-ph h4 { font-size: 15.5px; font-weight: 650; }
+.prompt-ph ul { display: grid; gap: 10px; margin-top: 10px; }
+.prompt-ph li { display: grid; gap: 1px; color: var(--ink-2); font-size: 14px; line-height: 1.4; }
+.prompt-ph li .text-btn { justify-self: start; }
+.prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.prompt-actions input { flex: 1 1 240px; width: auto; }
+.prompt-preview { margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: var(--hover); }
+.prompt-preview-head { display: flex; justify-content: space-between; gap: 16px; }
+.prompt-preview pre { max-height: 420px; margin-top: 12px; }
+
+@media (max-width: 999px) {
+  .settings { grid-template-columns: 190px minmax(0, 1fr); }
+  .settings-body { padding-inline: 22px; }
+  .set-row { grid-template-columns: minmax(0, 1fr) minmax(180px, 260px); }
+  .prompt-edit { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 719px) {
+  .settings-dialog { width: 100vw; height: 100dvh; margin: 0; border-radius: 0; }
+  .settings { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .settings-index { flex-direction: row; align-items: center; padding: 62px 8px 8px; border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+  .settings-index h2 { position: absolute; top: 18px; left: 6px; }
+  .settings-index button { flex: none; white-space: nowrap; }
+  .settings-close { top: 10px; right: 10px; }
+  .settings-body { padding: 20px 18px 48px; }
+  .set-row { grid-template-columns: minmax(0, 1fr); }
+  .set-what { padding-top: 0; }
+  .set-row-bool { grid-template-columns: minmax(0, 1fr) auto; }
+  .set-table { display: block; overflow-x: auto; }
+  .set-lists li { grid-template-columns: minmax(0, 1fr); }
+  .set-lists .set-bad { grid-column: 1; }
+}

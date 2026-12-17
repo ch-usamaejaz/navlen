@@ -1,0 +1,15 @@
+name: An idea or a missing job source
+description: Something that would help you in your job search
+labels: [idea]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: For a job source, add its address and say whether it has a public API or a feed.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it today?

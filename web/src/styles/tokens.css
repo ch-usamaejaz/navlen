@@ -1,0 +1,105 @@
+/* Navlen's design tokens (docs/design.md): the colors of a city map, by day and by night.
+
+   Blue is the route and nothing else: where you go next, and what takes you there. The other colors on
+   the map are the ground's, which are pale, and the companies' own, which are their logos. */
+
+:root {
+  color-scheme: light;
+
+  --sans: 'Sofia Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cond: 'Sofia Sans Semi Condensed Variable', 'Sofia Sans Variable', system-ui, sans-serif; /* on the map, where room is short */
+  /* The generated PDFs are set in Helvetica, so letters and resumes are on screen too. */
+  --paper: Helvetica, Arial, 'Liberation Sans', sans-serif;
+  --code: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+
+  /* The ground. */
+  --land: #e9ece9;
+  --road: #fff;
+  --kerb: #d2d9d5;
+  --roadname: #66766f;
+  --block: #fff;
+  --edge: #d5dcd8;
+  --shade: #c2ccc7;
+  --water: #bcd9df;
+  --shore: #cfe4e7;
+  --depth: #acced6;
+  --park: #d3e2c9;
+  --tree: #b4cfa7;
+
+  /* The route, and the sign that says what comes next. */
+  --route: #2352df;
+  --route-over: #1c45c4;
+  --route-edge: #163a9f;
+  --on-route: #fff;
+  --past: #a9b6dc;
+  --deep: #12276b;
+  --deep-under: #0e1e51;
+  --on-deep: #fff;
+  --on-deep-2: #b6c6f7;
+
+  /* What lies on top: panels, fields, words. */
+  --panel: #fff;
+  --ink: #12211d;
+  --ink-2: #4c5f5a;
+  --ink-3: #5c6b65;
+  --line: #e0e7e4;
+  --field: #7d8c87;  /* 3:1, since a field has nothing else to be seen by */
+  --hover: #f1f5f3;
+  --tint: #edf1fd;   /* what is chosen */
+  --more: rgb(18 33 29 / .09); /* a shade where a panel goes on */
+  --alert: #b3372f;  /* errors only */
+
+  --sheet: #fff;
+  --sheet-ink: #1b2422;
+  --sheet-mark: #dfe7fd;
+  --on-sheet-mark: #163a9f;
+
+  --lift: 0 1px 2px rgb(18 33 29 / .14), 0 10px 30px rgb(18 33 29 / .16);
+  --lift-small: 0 1px 2px rgb(18 33 29 / .14), 0 3px 10px rgb(18 33 29 / .1);
+
+  --panel-w: 348px;
+  --margin: 12px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --land: #192022;
+  --road: #2b3538;
+  --kerb: #10171a;
+  --roadname: #95a49f;
+  --block: #273135;
+  --edge: #36434a;
+  --shade: #0f1517;
+  --water: #173038;
+  --shore: #1d3b44;
+  --depth: #20434d;
+  --park: #1d2f27;
+  --tree: #2a4637;
+
+  --route: #5c88ff;
+  --route-over: #7a9eff;
+  --route-edge: #2c4da8;
+  --on-route: #0d1530;
+  --past: #42507c;
+  --deep: #1c347f;
+  --deep-under: #152860;
+  --on-deep-2: #b9c9fb;
+
+  --panel: #1f282b;
+  --ink: #edf3f0;
+  --ink-2: #aebdb8;
+  --ink-3: #8c9c97;
+  --line: #303c40;
+  --field: #7d8d88;
+  --hover: #28333a;
+  --tint: #26335a;
+  --more: rgb(0 0 0 / .3);
+  --alert: #f1a199;
+
+  --sheet: #eef1ef;
+
+  --lift: 0 1px 2px rgb(0 0 0 / .4), 0 12px 32px rgb(0 0 0 / .45);
+  --lift-small: 0 1px 2px rgb(0 0 0 / .4), 0 3px 10px rgb(0 0 0 / .3);
+}

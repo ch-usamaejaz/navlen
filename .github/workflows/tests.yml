@@ -1,0 +1,52 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:web
+      - run: npm run build
+
+  # What somebody new does: npm start with an empty database. Then the demo's made-up data.
+  start:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: only-for-this-test
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -h 127.0.0.1" --health-interval=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: sed 's/^MYSQL_HOST=.*/MYSQL_HOST=127.0.0.1/; s/^MYSQL_PASSWORD=.*/MYSQL_PASSWORD=only-for-this-test/' .env.example > .env
+      - name: npm start
+        run: |
+          npm start > start.log 2>&1 &
+          for i in $(seq 120); do curl -sf http://127.0.0.1:3001/api/health && curl -sf http://localhost:5173 > /dev/null && break; sleep 2; done
+          cat start.log
+          curl -sf http://127.0.0.1:3001/api/pipeline > /dev/null
+          curl -sf http://localhost:5173 > /dev/null
+      - run: npm run demo -- --seed-only

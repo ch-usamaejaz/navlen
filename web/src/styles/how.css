@@ -1,0 +1,16 @@
+/* How it works: the route from Found to Offer, one stop for each district. */
+
+.how { width: min(600px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border-radius: 16px; box-shadow: var(--lift); overflow-y: auto; }
+.how header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 24px 18px 6px 28px; }
+.how header button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-top: -6px; border-radius: 50%; color: var(--ink-2); }
+.how header button:hover { background: var(--hover); color: var(--ink); }
+.how ol { padding: 14px 28px 28px; }
+.how li { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 0 16px; padding-bottom: 20px; }
+.how li:last-child { padding-bottom: 0; }
+/* The route, up to Offer. Closed is beside it. */
+.how li:not(.is-off-route, :nth-last-child(2))::before { content: ''; position: absolute; left: 10px; top: 13px; bottom: -13px; width: 6px; background: var(--route); }
+.how .stop-n { width: 26px; height: 26px; line-height: 26px; }
+.how .is-off-route .stop-n { width: 14px; height: 14px; margin: 6px; background: var(--past); }
+.how h3 { font-size: 17px; font-weight: 700; line-height: 26px; }
+.how p { color: var(--ink-2); line-height: 1.45; text-wrap: pretty; }
+.how p b { color: var(--ink); }

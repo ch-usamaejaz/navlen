@@ -1,0 +1,28 @@
+/* Changing the letter and the resume: you type on the paper itself, where you read it before. */
+
+.kit-dialog[open] { animation: appear .15s; }
+.kit-card > .head:first-child { margin-top: 0; }
+.kit-card > .head ~ .head { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.kit-card > .head + p { margin-top: -4px; }
+.kit-card > p + p, .kit-card .acts, .kit-card .field { margin-top: 10px; }
+.kit-card .field { display: block; }
+.kit-card textarea { field-sizing: content; resize: none; }
+
+/* A text box on the paper looks like the text it holds, until you point at it. */
+.kit-sheet textarea {
+  display: block; width: calc(100% + 16px); margin: 0 -8px; padding: 4px 8px; border: 0; border-radius: 4px; background: none;
+  color: inherit; font: inherit; line-height: inherit; white-space: pre-wrap; resize: none; overflow: hidden; field-sizing: content; box-shadow: inset 0 0 0 1px transparent;
+}
+.kit-sheet textarea:hover { box-shadow: inset 0 0 0 1px #aab4b0; }
+.kit-sheet textarea:focus { outline: none; background: #f4f7ff; box-shadow: inset 0 0 0 1.5px #2352df; }
+.kit-sheet textarea:disabled { opacity: .5; }
+.kit-sheet textarea::placeholder { color: #5b6562; }
+.kit-sheet .sheet-h + textarea { margin-top: .2em; }
+.kit-sheet .sheet-re + textarea { margin-top: .7em; }
+.kit-skill { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 4px; }
+.kit-skill strong { padding-top: 4px; }
+.kit-skill textarea { width: 100%; margin: 0; }
+
+.kit-status { flex: 1; min-width: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.35; }
+.kit-status.is-failed { color: var(--alert); font-weight: 600; }
+.chip.is-disabled { opacity: .5; pointer-events: none; }
